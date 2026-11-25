@@ -1222,7 +1222,7 @@
                     <div class="fs-3" > Add <b>Jito alternative medicines</b> to redeem SS Coins</div>
                   </div>
                   <div class="buttontoggle" *ngIf="LoyaltyRedeemableOptions.RedemptionEnabled && LoyaltyRedeemableOptions.UsableRedeemablePoints>0">
-                    <div class=""> Save <b>&#8377;{{LoyaltyRedeemableOptions.UsableRedeemablePoints}}</b> Using SS Coins </div>
+                    <div class=""> Save <b>&#8377;{{LoyaltyRedeemableOptions.UsableRedeemablePoints | number : '1.2-2'}}</b> Using SS Coins </div>
                     <div class="toggle-switch">
                        <input type="checkbox" 
                        id="toggle" 
@@ -1231,7 +1231,7 @@
                       <label for="toggle" class="sliderCheck"></label>
                     </div>
                   </div>
-                  <span class="cBalance">Current Balance: &#8377;{{loyaltyBalance}}</span>
+                  <span class="cBalance">Current Balance: &#8377;{{loyaltyBalance | number : '1.2-2'}}</span>
                 </div>
                 </div>
               </div>

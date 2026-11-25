@@ -13,10 +13,10 @@ export class AuthService {
     public RedemptionEnabled: any = '';
     public RedemptionCapPercent: any = '';
     // ============= live ==========================
-    // public webcartUrl = 'https://sastasundar.com/index.php/webapi/';
+    public webcartUrl = 'https://sastasundar.com/index.php/webapi/';
 
     // ============= development ==========================
-    public webcartUrl = 'https://stage.sastasundar.com/index.php/webapi/';
+    // public webcartUrl = 'https://stage.sastasundar.com/index.php/webapi/';
 
     // ============= local ==========================
     // public webcartUrl = 'http://192.168.5.236/sspl_com/index.php/webapi/';

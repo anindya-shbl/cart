@@ -89,7 +89,7 @@
                                 <div class="text-body-tertiary fs-3">(* Inclusive of all taxes)</div>
                                 <div *ngIf="(item.LoyaltyPoints>0) && CommonService.ConfigData.LoyaltyPointsEnable == 'Y'" >
                                   <strong class=" Earn">
-                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp; Earn &#8377;{{item.LoyaltyPoints | number:'1.0-2'}}
+                                    <img src="{{CommonService.ImageUrl}}incom/images/ss_coin_logo.svg" style="width:16px" />&nbsp; Earn &#8377;{{item.LoyaltyPoints | number:'1.0-2'}}
                                   </strong>
                               </div>
                               </div>
@@ -146,7 +146,7 @@
                             &nbsp;{{getMaxSavings(item.PreferredSubtitute)}}% Lower Price Jito Alternative Available 
 
                             <span *ngIf="CommonService.ConfigData.LoyaltyPointsEnable == 'Y'" class="Earn fleft">
-                            <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px;"/>
+                            <img src="{{CommonService.ImageUrl}}incom/images/ss_coin_logo.svg" style="width:16px;"/>
                             &nbsp;Earn &#8377;{{item.PreferredSubtitute[0].loyaltyCoins}} SS Coins</span>
                           </span>
                           
@@ -1210,12 +1210,12 @@
           <div *ngIf="CommonService.ConfigData.LoyaltyPointsEnable == 'Y'" class="accordion mb-2" id="accordionExampleFive">
             <div class="accordion-item p-3 ">
               <div class="SSCoins " *ngIf="LoyaltyPointsOfCarts.TotalLoyaltyPoints > 0">
-                <div class="SSCoinHeading">You'll earn <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" /> &#8377;{{LoyaltyPointsOfCarts.TotalLoyaltyPoints}} SS Coins on this order</div>
+                <div class="SSCoinHeading">You'll earn <img src="{{CommonService.ImageUrl}}incom/images/ss_coin_logo.svg" style="width:16px" /> &#8377;{{LoyaltyPointsOfCarts.TotalLoyaltyPoints}} SS Coins on this order</div>
                 <div class="SSCoin-text">Credited to your SS coins wallet after delivery</div>
               </div>
               <div class="SSUsing" *ngIf="(LoyaltyPointsOfCarts.TotalLoyaltyPoints > 0)">
                 <div class="SSUsingHeading">
-                  <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:32px" /> 
+                  <img src="{{CommonService.ImageUrl}}incom/images/ss_coin_logo.svg" style="width:32px" /> 
                 
                 <div class="Wi100">
                   <div *ngIf="!LoyaltyRedeemableOptions.UsableRedeemablePoints">
@@ -1992,7 +1992,7 @@
           <ng-container *ngFor="let altr of altrPrdcts.PreferredSubtitute">
             <div class="text-center d-flex justify-content-center">
             <span class="Earn mb-2" *ngIf="CommonService.ConfigData.LoyaltyPointsEnable == 'Y'">
-              <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px; margin-right: 5px;" />Earn &#8377;{{altr.loyaltyCoins}} SS Coins
+              <img src="{{CommonService.ImageUrl}}incom/images/ss_coin_logo.svg" style="width:16px; margin-right: 5px;" />Earn &#8377;{{altr.loyaltyCoins}} SS Coins
             </span>
             </div>
             <div class="border rounded item-shadow position-relative">

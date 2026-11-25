@@ -89,7 +89,7 @@
                                 <div class="text-body-tertiary fs-3">(* Inclusive of all taxes)</div>
                                 <div *ngIf="(item.LoyaltyPoints>0) && CommonService.ConfigData.LoyaltyPointsEnable == 'Y'" >
                                   <strong class=" Earn">
-                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp; Earn &#8377;{{item.LoyaltyPoints}}
+                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp; Earn &#8377;{{item.LoyaltyPoints | number:'1.0-2'}}
                                   </strong>
                               </div>
                               </div>

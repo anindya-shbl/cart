@@ -89,7 +89,7 @@
                                 <div class="text-body-tertiary fs-3">(* Inclusive of all taxes)</div>
                                 <div *ngIf="(item.LoyaltyPoints>0) && CommonService.ConfigData.LoyaltyPointsEnable == 'Y'" >
                                   <strong class=" Earn">
-                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp; Earn &#8377;{{item.LoyaltyPoints | number:'1.0-2'}}
+                                    <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" />&nbsp; Earn &#8377;{{item.LoyaltyPoints | number:'1.2-2'}}
                                   </strong>
                               </div>
                               </div>
@@ -1210,7 +1210,7 @@
           <div *ngIf="CommonService.ConfigData.LoyaltyPointsEnable == 'Y'" class="accordion mb-2" id="accordionExampleFive">
             <div class="accordion-item p-3 ">
               <div class="SSCoins " *ngIf="LoyaltyPointsOfCarts.TotalLoyaltyPoints > 0">
-                <div class="SSCoinHeading">You'll earn <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" /> &#8377;{{LoyaltyPointsOfCarts.TotalLoyaltyPoints}} SS Coins on this order</div>
+                <div class="SSCoinHeading">You'll earn <img src="https://stage.sastasundar.com/flutter/assets/assets/icon/ss_coin_logo.svg" style="width:16px" /> &#8377;{{LoyaltyPointsOfCarts.TotalLoyaltyPoints | number:'1.2-2'}} SS Coins on this order</div>
                 <div class="SSCoin-text">Credited to your SS coins wallet after delivery</div>
               </div>
               <div class="SSUsing" *ngIf="(LoyaltyPointsOfCarts.TotalLoyaltyPoints > 0)">
@@ -1222,7 +1222,7 @@
                     <div class="fs-3" > Add <b>Jito alternative medicines</b> to redeem SS Coins</div>
                   </div>
                   <div class="buttontoggle" *ngIf="LoyaltyRedeemableOptions.RedemptionEnabled && headerDetailsRedemption.RedeemedPoints>0">
-                    <div class=""> Save <b>&#8377;{{headerDetailsRedemption.RedeemedPoints}}</b> Using SS Coins </div>
+                    <div class=""> Save <b>&#8377;{{headerDetailsRedemption.RedeemedPoints | number:'1.2-2'}}</b> Using SS Coins </div>
                     <!-- <button class="addBtn" type="button" (click)="applyRedemption()">Click</button> -->
                     <div class="toggle-switch">
                        <input type="checkbox" 
@@ -1241,7 +1241,7 @@
                       <label for="toggle" class="sliderCheck"></label>
                     </div>
                   </div>
-                  <span class="cBalance">Current Balance: &#8377;{{loyaltyBalance}}</span>
+                  <span class="cBalance">Current Balance: &#8377;{{loyaltyBalance | number:'1.2-2'}}</span>
                 </div>
                 </div>
               </div>

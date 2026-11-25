@@ -33,7 +33,7 @@ export class AppComponent implements OnInit {
     this.loading = true;
     // this.cookieService.set('isLoggedIn', 'false');
     this.setConfig();
-    this.setLoyaltyConfig();
+    // this.setLoyaltyConfig();
     this.chkloggingStatus();
     this.getLoyaltyConfig();
     this.getLoyaltyRate();
@@ -120,13 +120,13 @@ export class AppComponent implements OnInit {
     })
   }
 
-  setLoyaltyConfig(){
-    this.CommonService.getConfigDetails('home/getLoyaltyConfig').subscribe((res: any) => {
-      if(res && res['msgcode'] == 1){
-        this.CommonService.LoyaltyConfigData = res['results']
-      }
-    })
-  }
+  // setLoyaltyConfig(){
+  //   this.CommonService.getConfigDetails('home/getLoyaltyConfig').subscribe((res: any) => {
+  //     if(res && res['msgcode'] == 1){
+  //       this.CommonService.LoyaltyConfigData = res['results']
+  //     }
+  //   })
+  // }
 
   getLoyaltyConfig() {
     this.authService.getLoyaltyInterface('loyalty/get_loyalty_config').subscribe((res: any) => {

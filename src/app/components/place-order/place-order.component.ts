@@ -12,6 +12,7 @@ import { NgxSpinnerService } from 'ngx-spinner';
 import { WebEngageService } from '../../services/webengage.service';
 import { ToastrService } from 'ngx-toastr';
 import { animate, state, style, transition, trigger } from '@angular/animations';
+import { AuthService } from '../../services/auth.service';
 
 
 declare var Razorpay: any;
@@ -183,7 +184,8 @@ export class PlaceOrderComponent implements OnInit {
     // private profileService: ProfileService,
     private http: HttpClient,
     private webengageService: WebEngageService,
-    private toastr: ToastrService
+    private toastr: ToastrService,
+    private authService: AuthService
   ) {
     this.addOrder = this.CommonService.getClickEvent().subscribe(() => {
       this.getAllRecord();
@@ -3168,8 +3170,8 @@ export class PlaceOrderComponent implements OnInit {
       let data = res['items'].find((ls: any) => parseInt(ls.ProductId) == ds.ProductId);
       // add loyalty point key to substitute product
       if (this.CommonService.ConfigData.LoyaltyPointsEnable == 'Y') {
-        const jp = this.CommonService.LoyaltyConfigData.LoyaltyConfig.jito_percentage;
-        console.log(">>", this.CommonService.LoyaltyConfigData.LoyaltyConfig.jito_percentage);
+        const jp = this.authService.LoyaltyConfigData.JITO.rate_percentage;
+        console.log(">>", this.authService.LoyaltyConfigData.JITO.rate_percentage);
         data.PreferredSubtitute.map((dl: any) => {
           console.log("dl", dl);
           const loyaltyCoins = Math.round((parseInt(dl.CustOfferPrice) * parseInt(jp)) / 100);

@@ -3626,8 +3626,9 @@ export class PlaceOrderComponent implements OnInit {
       let data = res['items'].find((ls: any) => parseInt(ls.ProductId) == ds.ProductId);
       // add loyalty point key to substitute product
       if (this.CommonService.ConfigData.LoyaltyPointsEnable == 'Y') {
-        const jp = this.authService.LoyaltyConfigData.JITO.rate_percentage;
-        console.log(">>", this.authService.LoyaltyConfigData.JITO.rate_percentage);
+        console.log("jj",this.authService.LoyaltyConfigData,this.authService.LoyaltyConfigData.JITO.rate_percent);
+        const jp = this.authService.LoyaltyConfigData.JITO.rate_percent;
+        console.log(">>", this.authService.LoyaltyConfigData.JITO.rate_percent);
         data.PreferredSubtitute.map((dl: any) => {
           console.log("dl", dl);
           const loyaltyCoins = Math.round((parseInt(dl.CustOfferPrice) * parseInt(jp)) / 100);
